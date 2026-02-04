@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 export const dynamic = 'force-dynamic'
 
 export default async function NewsPage() {
-    let news = []
+    let news: any[] = []
     try {
         news = await db.news.findMany({
             orderBy: { createdAt: 'desc' },
@@ -34,7 +34,7 @@ export default async function NewsPage() {
                 {/* News Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {news.map((item) => (
-                        <div key={item.id} className="group border-2 border-zinc-800 hover:border-primary bg-zinc-950 transition-colors duration-300 flex flex-col h-full">
+                        <Link href={`/news/${item.slug}`} key={item.id} className="group border-2 border-zinc-800 hover:border-primary bg-zinc-950 transition-colors duration-300 flex flex-col h-full cursor-pointer">
                             <div className="aspect-video w-full overflow-hidden border-b-2 border-zinc-800 group-hover:border-primary relative">
                                 <img
                                     src={item.image || '/placeholder.png'}
@@ -53,11 +53,11 @@ export default async function NewsPage() {
                                 <p className="text-zinc-400 font-mono text-sm line-clamp-3 mb-6 flex-1">
                                     {item.content}
                                 </p>
-                                <Button className="w-full rounded-none border-2 border-white bg-transparent text-white hover:bg-white hover:text-black font-bold uppercase font-mono">
+                                <Button className="w-full rounded-none border-2 border-white bg-transparent text-white hover:bg-white hover:text-black font-bold uppercase font-mono group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all">
                                     LEER INFORME COMPLETO
                                 </Button>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </div>

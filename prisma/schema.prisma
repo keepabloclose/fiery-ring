@@ -20,8 +20,63 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   
+  stripeCustomerId String? @unique
+  referralCode     String? @unique
+  referredBy       String?
+  affiliationCode  String? // Code used to join
+
+  wallet        Wallet?
+  transactions  Transaction[]
+  subscription  Subscription?
+  
   videos    Video[]
   comments  Comment[]
+}
+
+model InvitationCode {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  maxUses   Int      @default(1)
+  usedCount Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Wallet {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balance   Int      @default(0) // MUNICIÓN
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount    Int
+  type      String   // DEPOSIT, GIFT, PURCHASE, REWARD
+  status    String   // PENDING, COMPLETED, FAILED
+  reference String?  // Stripe Session ID or Gift Target ID
+  createdAt DateTime @default(now())
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan      String   // CIVIL, SOLDADO, VETERANO, ELITE
+  status    String   // ACTIVE, CANCELED, PAST_DUE
+  stripeSubId String?
+  startDate DateTime @default(now())
+  endDate   DateTime?
+}
+
+model Gift {
+  id        String   @id @default(cuid())
+  name      String
+  cost      Int      // Cost in MUNICIÓN
+  animation String?   // URL or key for animation
+  icon      String?
 }
 
 model Video {
@@ -32,6 +87,7 @@ model Video {
   thumbnail   String?
   views       Int      @default(0)
   published   Boolean  @default(false)
+  minRank     String   @default("NOVATO") // Security Level: NOVATO, SOLDADO, VETERANO, COMANDANTE
   
   userId      String
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -66,6 +122,7 @@ model News {
   createdAt   DateTime @default(now())
 }
 
+
 model Product {
   id          String   @id @default(cuid())
   name        String
@@ -75,3 +132,13 @@ model Product {
   stock       Int      @default(0)
   createdAt   DateTime @default(now())
 }
+
+model SystemSettings {
+  id            String   @id @default("settings") // Singleton
+  isLive        Boolean  @default(false)
+  liveTitle     String?
+  liveUrl       String?
+  liveThumbnail String?
+  updatedAt     DateTime @updatedAt
+}
+

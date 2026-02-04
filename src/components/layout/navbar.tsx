@@ -18,6 +18,7 @@ export async function Navbar() {
                     <Link href="/shorts" className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-white transition-colors font-mono">Shorts</Link>
                     <Link href="/news" className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-white transition-colors font-mono">InfoWar</Link>
                     <Link href="/shop" className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-white transition-colors font-mono">Suministros</Link>
+                    <Link href="/ranks" className="text-sm font-bold uppercase tracking-wider text-primary hover:text-red-400 transition-colors font-mono border border-primary px-2 py-1">ALISTARSE</Link>
                 </div>
             </div>
 
@@ -50,6 +51,9 @@ export async function Navbar() {
                                 {session.user?.name?.charAt(0).toUpperCase()}
                             </div>
                         </div>
+                        <Link href="/recharge" className="hidden sm:inline-flex h-8 items-center justify-center border-2 border-yellow-500 text-yellow-500 px-3 text-xs font-bold uppercase hover:bg-yellow-500 hover:text-black transition-colors font-mono">
+                            + MUNICIÓN
+                        </Link>
                         {session.user?.role === 'ADMIN' && (
                             <Link href="/admin">
                                 <Button variant="destructive" size="sm" className="font-bold border-2 border-white rounded-none">

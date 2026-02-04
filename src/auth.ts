@@ -19,25 +19,18 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 const password = credentials.password as string
 
                 // Buscamos usuario
-                let user = await db.user.findUnique({
+                const user = await db.user.findUnique({
                     where: { email }
                 })
 
-                // Si no existe, lo creamos automáticamente (Modo Demo/Desarrollo)
+                // Si no existe, error (Registro Cerrado)
                 if (!user) {
-                    user = await db.user.create({
-                        data: {
-                            email,
-                            password, // Plain text por ahora para demo simple
-                            name: email.split('@')[0],
-                            role: "USER"
-                        }
-                    })
+                    throw new Error("Usuario no encontrado. Debes afiliarte con un código válido.")
                 }
 
                 // Verificamos password (simple string comparison for demo logic)
                 if (user.password !== password) {
-                    throw new Error("Password incorrecto")
+                    throw new Error("Credenciales inválidas")
                 }
 
                 return user

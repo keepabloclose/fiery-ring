@@ -170,7 +170,20 @@ async function main() {
         })
     }
 
-    console.log('Seeding finished with extended library (News & Shop - Nucleo Nacional).')
+    // Seed Gifts (Donations)
+    const gifts = [
+        { name: 'Botiquín', cost: 100, icon: '💊', animation: 'heal-effect' },
+        { name: 'Munición', cost: 500, icon: '📦', animation: 'ammo-drop' },
+        { name: 'Granada', cost: 1000, icon: '💣', animation: 'explosion' },
+        { name: 'Ataque Aéreo', cost: 5000, icon: '✈️', animation: 'airstrike' },
+        { name: 'Bandera Legado', cost: 10000, icon: '🚩', animation: 'flag-wave' }
+    ]
+
+    for (const g of gifts) {
+        await prisma.gift.create({ data: g })
+    }
+
+    console.log('Seeding finished with extended library (News & Shop - Nucleo Nacional & Gifts).')
 }
 
 main()
