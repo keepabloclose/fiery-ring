@@ -1,7 +1,7 @@
 import { auth } from '@/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LayoutDashboard, Video, LogOut } from 'lucide-react'
+import { LayoutDashboard, Video, LogOut, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export default async function AdminLayout({
@@ -35,6 +35,12 @@ export default async function AdminLayout({
                         <Button variant="ghost" className="w-full justify-start text-zinc-400 hover:text-white hover:bg-white/5">
                             <Video className="mr-2 h-4 w-4" />
                             Videos
+                        </Button>
+                    </Link>
+                    <Link href="/admin/users">
+                        <Button variant="ghost" className="w-full justify-start text-zinc-400 hover:text-white hover:bg-white/5">
+                            <Users className="mr-2 h-4 w-4" />
+                            Afiliados
                         </Button>
                     </Link>
                 </nav>

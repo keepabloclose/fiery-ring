@@ -61,7 +61,7 @@ export default async function Home() {
       )}
 
       {/* Content Rows */}
-      <div className="relative z-10 -mt-32 space-y-12 pl-4 md:pl-16">
+      <div className={`relative z-10 space-y-12 pl-4 md:pl-16 ${settings.isLive ? 'mt-12' : '-mt-32'}`}>
         <VideoGrid title="Tendencias en Legado" videos={valores} />
         {politica.length > 0 && <VideoGrid title="Actualidad Política" videos={politica} />}
       </div>

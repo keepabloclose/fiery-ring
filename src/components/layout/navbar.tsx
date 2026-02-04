@@ -45,12 +45,12 @@ export async function Navbar() {
                                 <LogOut className="h-5 w-5" />
                             </Button>
                         </form>
-                        <div className="flex items-center gap-2 border-2 border-white px-2 py-1 bg-zinc-900">
+                        <Link href="/profile" className="flex items-center gap-2 border-2 border-white px-2 py-1 bg-zinc-900 hover:bg-zinc-800 transition-colors cursor-pointer">
                             <span className="text-xs font-bold text-white font-mono uppercase">{session.user?.name}</span>
                             <div className="h-6 w-6 bg-primary flex items-center justify-center text-[10px] font-bold text-white border border-white">
                                 {session.user?.name?.charAt(0).toUpperCase()}
                             </div>
-                        </div>
+                        </Link>
                         <Link href="/recharge" className="hidden sm:inline-flex h-8 items-center justify-center border-2 border-yellow-500 text-yellow-500 px-3 text-xs font-bold uppercase hover:bg-yellow-500 hover:text-black transition-colors font-mono">
                             + MUNICIÓN
                         </Link>

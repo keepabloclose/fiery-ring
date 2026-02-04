@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
+import { ProfileEditForm } from '@/components/feature/profile-edit-form'
 
 export const dynamic = 'force-dynamic'
 
@@ -158,7 +159,50 @@ export default async function ProfilePage() {
                         </div>
                     </div>
                 </div>
+
+                {/* Configuration Section */}
+                <div className="border-t border-zinc-800 pt-12">
+                    <h2 className="text-2xl font-black text-white uppercase font-mono mb-6 flex items-center gap-3">
+                        <User className="h-6 w-6 text-primary" /> Configuración de Identidad
+                    </h2>
+                    <div className="bg-zinc-950/50 border border-zinc-800 p-8">
+                        <ProfileEditForm user={user} />
+                    </div>
+                </div>
+
+                {/* Upgrade Section */}
+                <div className="border-t border-zinc-800 pt-12" id="upgrade">
+                    <h2 className="text-2xl font-black text-white uppercase font-mono mb-6 flex items-center gap-3">
+                        <Shield className="h-6 w-6 text-primary" /> Ascenso de Rango
+                    </h2>
+                    <p className="text-zinc-400 font-mono mb-8 max-w-2xl">
+                        Mejora tu nivel de autorización para acceder a contenido clasificado, descuentos en suministros y reconocimiento especial en la comunidad.
+                    </p>
+
+                    <UpgradeGrid currentRank={rank} />
+                </div>
             </div>
+        </div>
+    )
+}
+
+async function UpgradeGrid({ currentRank }: { currentRank: string }) {
+    const { getSubscriptionPlans } = await import('@/actions/billing')
+    const { SubscriptionCard } = await import('@/components/feature/subscription-card')
+    const plans = await getSubscriptionPlans()
+
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {plans.map((plan) => (
+                <div key={plan.id} className={plan.name === currentRank ? 'opacity-50 pointer-events-none grayscale' : ''}>
+                    <SubscriptionCard plan={plan} />
+                    {plan.name === currentRank && (
+                        <div className="mt-2 text-center text-xs font-bold text-green-500 font-mono uppercase">
+                            Rango Actual
+                        </div>
+                    )}
+                </div>
+            ))}
         </div>
     )
 }
