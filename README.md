@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔥 Plataforma LEGADO - Guía de Despliegue Local
 
-## Getting Started
+Esta guía está diseñada para poner en marcha el proyecto rápidamente en un entorno local (Windows).
 
-First, run the development server:
+## 🚀 Instrucciones para Antigravity (Para el Cliente)
+
+Si estás usando Antigravity (Cursor/VSCode con IA), simplemente copia y pega el siguiente bloque de instrucciones en el chat de la IA una vez hayas abierto la carpeta del proyecto:
+
+```text
+Por favor, configura y ejecuta este proyecto por mí. Sigue estos pasos:
+
+1. Ejecuta el script de instalación automática: .\setup_local.bat
+2. Una vez termine, inicia el servidor de desarrollo: npm run dev
+3. Notifícame cuando esté listo y dame la URL local.
+```
+
+---
+
+## 🛠️ Instalación Manual (Paso a Paso)
+
+Si prefieres hacerlo manualmente desde la terminal:
+
+### 1. Instalación y Configuración
+Ejecuta el script automático que hemos preparado. Este instalará las librerías, configurará la base de datos y creará los usuarios.
+
+```bash
+.\setup_local.bat
+```
+
+### 2. Iniciar la Plataforma
+Una vez termine el paso anterior, inicia el servidor:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre tu navegador y entra en: **http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔑 Credenciales de Acceso
 
-## Learn More
+El sistema viene precargado con cuentas para probar los diferentes roles:
 
-To learn more about Next.js, take a look at the following resources:
+| Rol | Usuario | Contraseña | Nivel |
+| :--- | :--- | :--- | :--- |
+| **Comandante** | `test_comandante@legado.com` | `password123` | 🛡️ Alto Mando |
+| **Recluta** | `test_novato@legado.com` | `password123` | 🎖️ Básico |
+| **Administrador** | `admin@legado.com` | `admin` | 🔧 Panel Admin |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🌐 ¿Cómo compartir el proyecto? (Tunneling)
+Si necesitas mostrar esto a alguien fuera de tu red local, puedes abrir un túnel temporal:
 
-## Deploy on Vercel
+```bash
+npx localtunnel --port 3000
+```
+*(Esto te dará una URL pública temporal)*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+**Nota:** Este proyecto requiere Node.js instalado en el sistema.
